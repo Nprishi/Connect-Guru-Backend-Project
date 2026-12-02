@@ -6,21 +6,47 @@ export class RedisService implements OnModuleInit {
   private readonly logger = new Logger(RedisService.name);
   private client?: RedisClientType;
 
-  async onModuleInit() {
-    this.client = createClient({
-      url: `redis://:${process.env.REDIS_PASSWORD || ''}@${process.env.REDIS_HOST || 'localhost'}:${process.env.REDIS_PORT || 6379}`,
-    });
+  onModuleInit() {
+    const host = process.env.REDIS_HOST?.trim();
+    const port = Number(process.env.REDIS_PORT);
+    const password = process.env.REDIS_PASSWORD?.trim();
 
-    this.client.on('error', (err) => {
+    if (!host || !Number.isInteger(port) || port < 1) {
+      this.logger.warn('Redis configuration is incomplete; Redis will be disabled.');
+      return;
+    }
+
+    const credentials = password ? `:${encodeURIComponent(password)}@` : '';
+    const client = createClient({
+      url: `redis://${credentials}${host}:${port}`,
+      socket: {
+        connectTimeout: 2000,
+        reconnectStrategy: false,
+      },
+    });
+    this.client = client;
+
+    client.on('error', (err) => {
       this.logger.error('Redis Client Error', err);
     });
 
-    await this.client.connect();
-    this.logger.log('\n Step 3: Redis connected successfully');
+    void client
+      .connect()
+      .then(() => {
+        this.logger.log('Redis connected successfully');
+      })
+      .catch((error: unknown) => {
+        if (this.client === client) {
+          this.client = undefined;
+        }
+        this.logger.warn(
+          `Redis unavailable; continuing without Redis cache. ${error instanceof Error ? error.message : ''}`,
+        );
+      });
   }
 
   async set(key: string, value: string, ttlSeconds?: number) {
-    if (!this.client) {
+    if (!this.client?.isReady) {
       return;
     }
 
@@ -33,7 +59,7 @@ export class RedisService implements OnModuleInit {
   }
 
   async get(key: string) {
-    if (!this.client) {
+    if (!this.client?.isReady) {
       return null;
     }
 
@@ -41,7 +67,7 @@ export class RedisService implements OnModuleInit {
   }
 
   async del(key: string) {
-    if (!this.client) {
+    if (!this.client?.isReady) {
       return;
     }
 
