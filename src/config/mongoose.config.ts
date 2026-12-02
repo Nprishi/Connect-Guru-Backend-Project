@@ -16,6 +16,7 @@ export const mongooseConfig: MongooseModuleAsyncOptions = {
 
     return {
       uri,
+      dbName: configService.get<string>('database.name') ?? 'connect-guru',
       serverSelectionTimeoutMS: 5000,
       socketTimeoutMS: 45000,
       retryAttempts: 1,

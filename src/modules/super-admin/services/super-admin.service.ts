@@ -47,6 +47,7 @@ import {
 } from '../schema/audit-log.schema';
 import { BackupRecord, BackupDocument } from '../schema/backup.schema';
 import {
+  SYSTEM_SETTINGS_SINGLETON_KEY,
   SystemSettings,
   SystemSettingsDocument,
 } from '../schema/system-settings.schema';
@@ -515,15 +516,18 @@ export class SuperAdminService {
   }
 
   async getSystemSettings() {
-    const settings = await this.systemSettingsModel.findOne().lean().exec();
-
+    const settings = await this.systemSettingsModel
+      .findOneAndUpdate(
+        { singletonKey: SYSTEM_SETTINGS_SINGLETON_KEY },
+        { $setOnInsert: {} },
+        { upsert: true, new: true, setDefaultsOnInsert: true },
+      )
+      .lean()
+      .exec();
     if (!settings) {
-      const created = await this.systemSettingsModel.create({});
-      return {
-        success: true,
-        message: 'System settings fetched successfully.',
-        data: created.toObject(),
-      };
+      throw new InternalServerErrorException(
+        'Could not load or initialize system settings.',
+      );
     }
 
     return {
@@ -538,7 +542,7 @@ export class SuperAdminService {
 
     const updatedSettings = await this.systemSettingsModel
       .findOneAndUpdate(
-        {},
+        { singletonKey: SYSTEM_SETTINGS_SINGLETON_KEY },
         { $set: dto },
         { upsert: true, new: true, setDefaultsOnInsert: true },
       )

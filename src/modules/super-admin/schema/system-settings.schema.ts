@@ -3,8 +3,18 @@ import { HydratedDocument } from 'mongoose';
 
 export type SystemSettingsDocument = HydratedDocument<SystemSettings>;
 
+export const SYSTEM_SETTINGS_SINGLETON_KEY = 'platform';
+
 @Schema({ timestamps: true })
 export class SystemSettings {
+  @Prop({
+    type: String,
+    required: true,
+    default: SYSTEM_SETTINGS_SINGLETON_KEY,
+    enum: [SYSTEM_SETTINGS_SINGLETON_KEY],
+  })
+  singletonKey!: string;
+
   @Prop({ required: true, trim: true, default: 'Connect Guru' })
   platformName!: string;
 
@@ -17,7 +27,7 @@ export class SystemSettings {
   @Prop({ type: Boolean, default: true })
   registrationEnabled!: boolean;
 
-  @Prop({ type: Number, default: 10 })
+  @Prop({ type: Number, default: 10, min: 0, max: 100 })
   commissionPercentage!: number;
 
   @Prop({ type: String, default: 'USD' })
@@ -65,3 +75,4 @@ export class SystemSettings {
 
 export const SystemSettingsSchema =
   SchemaFactory.createForClass(SystemSettings);
+SystemSettingsSchema.index({ singletonKey: 1 }, { unique: true });

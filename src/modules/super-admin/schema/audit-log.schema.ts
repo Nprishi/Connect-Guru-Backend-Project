@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument } from 'mongoose';
+import { MONGO_ID_STRING_PATTERN } from '../../../common/constants/mongo-id-string-pattern';
 
 export type AuditLogDocument = HydratedDocument<AuditLog>;
 
@@ -15,7 +16,7 @@ export enum AuditAction {
 
 @Schema({ timestamps: true })
 export class AuditLog {
-  @Prop({ required: true, index: true })
+  @Prop({ required: true, index: true, match: MONGO_ID_STRING_PATTERN })
   adminId!: string;
 
   @Prop({ required: true, trim: true, index: true })
@@ -35,3 +36,5 @@ export class AuditLog {
 }
 
 export const AuditLogSchema = SchemaFactory.createForClass(AuditLog);
+AuditLogSchema.index({ adminId: 1, createdAt: -1 });
+AuditLogSchema.index({ action: 1, createdAt: -1 });

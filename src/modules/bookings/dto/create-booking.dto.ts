@@ -1,10 +1,18 @@
-import { IsEnum, IsNotEmpty, IsNumber, IsOptional, IsString, Min } from 'class-validator';
+import {
+  IsEnum,
+  IsMongoId,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+  Min,
+} from 'class-validator';
 
 import { BookingStatus } from '../schema/booking.schema';
 
 export class CreateBookingDto {
   @IsNotEmpty()
-  @IsString()
+  @IsMongoId()
   teacherId!: string;
 
   @IsNotEmpty()

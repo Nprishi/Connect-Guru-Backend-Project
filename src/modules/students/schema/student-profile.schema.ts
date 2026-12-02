@@ -1,11 +1,16 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument } from 'mongoose';
+import { MONGO_ID_STRING_PATTERN } from '../../../common/constants/mongo-id-string-pattern';
 
 export type StudentProfileDocument = HydratedDocument<StudentProfile>;
 
 @Schema({ timestamps: true })
 export class StudentProfile {
-  @Prop({ required: true, unique: true, index: true })
+  @Prop({
+    required: true,
+    unique: true,
+    match: MONGO_ID_STRING_PATTERN,
+  })
   userId!: string;
 
   @Prop({ type: [String], default: [] })

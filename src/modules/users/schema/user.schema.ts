@@ -178,3 +178,5 @@ export class User {
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);
+UserSchema.index({ role: 1, status: 1, isDeleted: 1 });
+UserSchema.index({ isDeleted: 1, createdAt: -1 });

@@ -1,13 +1,12 @@
-/* eslint-disable prettier/prettier */
-import { IsNotEmpty, IsNumber, IsOptional, IsString, Min } from 'class-validator';
+import { IsMongoId, IsNotEmpty, IsNumber, IsOptional, IsString, Min } from 'class-validator';
 
 export class CreatePaymentDto {
   @IsNotEmpty()
-  @IsString()
+  @IsMongoId()
   teacherId!: string;
 
   @IsNotEmpty()
-  @IsString()
+  @IsMongoId()
   packageId!: string;
 
   @IsNotEmpty()

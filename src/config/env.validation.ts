@@ -5,6 +5,7 @@ export const envValidationSchema = Joi.object({
 
   // eslint-disable-next-line prettier/prettier
   MONGODB_URI: Joi.string().optional().default('mongodb://127.0.0.1:27017/connect-guru'),
+  MONGODB_DB_NAME: Joi.string().default('connect-guru'),
 
   JWT_ACCESS_SECRET: Joi.string().required(),
   JWT_REFRESH_SECRET: Joi.string().required(),

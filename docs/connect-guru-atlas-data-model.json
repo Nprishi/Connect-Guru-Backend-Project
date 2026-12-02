@@ -1,0 +1,1462 @@
+{
+  "collections": {
+    "connect-guru.users": {
+      "ns": "connect-guru.users",
+      "jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "firstName",
+          "lastName",
+          "email",
+          "password",
+          "role",
+          "gender",
+          "phone",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "firstName": {
+            "bsonType": "string",
+            "minLength": 2,
+            "maxLength": 50
+          },
+          "lastName": {
+            "bsonType": "string",
+            "minLength": 2,
+            "maxLength": 50
+          },
+          "email": {
+            "bsonType": "string"
+          },
+          "password": {
+            "bsonType": "string"
+          },
+          "role": {
+            "bsonType": "string",
+            "enum": [
+              "super_admin",
+              "admin",
+              "teacher",
+              "student"
+            ]
+          },
+          "gender": {
+            "bsonType": "string",
+            "enum": [
+              "other",
+              "female",
+              "male"
+            ]
+          },
+          "phone": {
+            "bsonType": "string"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": [
+              "banned",
+              "suspended",
+              "inactive",
+              "active"
+            ]
+          },
+          "isDeleted": {
+            "bsonType": "bool"
+          },
+          "deletedAt": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "avatar": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "superAdminSecret": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "refreshToken": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "resetPasswordToken": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "resetPasswordExpiresAt": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "isEmailVerified": {
+            "bsonType": "bool"
+          },
+          "emailVerificationOtpHash": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "emailVerificationOtpExpiresAt": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "emailVerificationAttempts": {
+            "bsonType": [
+              "double",
+              "int",
+              "long",
+              "decimal"
+            ]
+          },
+          "rating": {
+            "bsonType": [
+              "double",
+              "int",
+              "long",
+              "decimal"
+            ]
+          },
+          "totalReviews": {
+            "bsonType": [
+              "double",
+              "int",
+              "long",
+              "decimal"
+            ]
+          },
+          "emailVerificationLastSentAt": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "settings": {
+            "bsonType": "object",
+            "properties": {
+              "notifications": {
+                "bsonType": "bool"
+              },
+              "emailUpdates": {
+                "bsonType": "bool"
+              }
+            },
+            "additionalProperties": false
+          },
+          "lastLogin": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "bsonType": "date"
+          },
+          "updatedAt": {
+            "bsonType": "date"
+          },
+          "__v": {
+            "bsonType": "int"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "connect-guru.teacherprofiles": {
+      "ns": "connect-guru.teacherprofiles",
+      "jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "userId",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "userId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "subjects": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "string"
+            }
+          },
+          "education": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "string"
+            }
+          },
+          "experience": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "string"
+            }
+          },
+          "availability": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "string"
+            }
+          },
+          "hourlyRate": {
+            "bsonType": [
+              "double",
+              "int",
+              "long",
+              "decimal"
+            ],
+            "minimum": 0
+          },
+          "rating": {
+            "bsonType": [
+              "double",
+              "int",
+              "long",
+              "decimal"
+            ]
+          },
+          "totalReviews": {
+            "bsonType": [
+              "double",
+              "int",
+              "long",
+              "decimal"
+            ]
+          },
+          "bio": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "bsonType": "date"
+          },
+          "updatedAt": {
+            "bsonType": "date"
+          },
+          "__v": {
+            "bsonType": "int"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "connect-guru.studentprofiles": {
+      "ns": "connect-guru.studentprofiles",
+      "jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "userId",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "userId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "preferredSubjects": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "string"
+            }
+          },
+          "learningGoals": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "string"
+            }
+          },
+          "interests": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "string"
+            }
+          },
+          "bio": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "bsonType": "date"
+          },
+          "updatedAt": {
+            "bsonType": "date"
+          },
+          "__v": {
+            "bsonType": "int"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "connect-guru.categories": {
+      "ns": "connect-guru.categories",
+      "jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "name",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "name": {
+            "bsonType": "string"
+          },
+          "description": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "isActive": {
+            "bsonType": "bool"
+          },
+          "createdAt": {
+            "bsonType": "date"
+          },
+          "updatedAt": {
+            "bsonType": "date"
+          },
+          "__v": {
+            "bsonType": "int"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "connect-guru.subjectitems": {
+      "ns": "connect-guru.subjectitems",
+      "jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "name",
+          "categoryId",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "name": {
+            "bsonType": "string"
+          },
+          "description": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "categoryId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "isActive": {
+            "bsonType": "bool"
+          },
+          "createdAt": {
+            "bsonType": "date"
+          },
+          "updatedAt": {
+            "bsonType": "date"
+          },
+          "__v": {
+            "bsonType": "int"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "connect-guru.packageitems": {
+      "ns": "connect-guru.packageitems",
+      "jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "teacherId",
+          "name",
+          "description",
+          "price",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "teacherId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "name": {
+            "bsonType": "string"
+          },
+          "description": {
+            "bsonType": "string"
+          },
+          "price": {
+            "bsonType": [
+              "double",
+              "int",
+              "long",
+              "decimal"
+            ],
+            "minimum": 0
+          },
+          "durationInHours": {
+            "bsonType": [
+              "double",
+              "int",
+              "long",
+              "decimal"
+            ],
+            "minimum": 1
+          },
+          "sessions": {
+            "bsonType": [
+              "double",
+              "int",
+              "long",
+              "decimal"
+            ],
+            "minimum": 0
+          },
+          "isActive": {
+            "bsonType": "bool"
+          },
+          "createdAt": {
+            "bsonType": "date"
+          },
+          "updatedAt": {
+            "bsonType": "date"
+          },
+          "__v": {
+            "bsonType": "int"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "connect-guru.bookings": {
+      "ns": "connect-guru.bookings",
+      "jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "studentId",
+          "teacherId",
+          "subject",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "studentId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "teacherId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "subject": {
+            "bsonType": "string"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": [
+              "completed",
+              "cancelled",
+              "rejected",
+              "accepted",
+              "pending"
+            ]
+          },
+          "hourlyRate": {
+            "bsonType": [
+              "double",
+              "int",
+              "long",
+              "decimal"
+            ],
+            "minimum": 0
+          },
+          "notes": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "bsonType": "date"
+          },
+          "updatedAt": {
+            "bsonType": "date"
+          },
+          "__v": {
+            "bsonType": "int"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "connect-guru.sessions": {
+      "ns": "connect-guru.sessions",
+      "jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "bookingId",
+          "studentId",
+          "teacherId",
+          "subject",
+          "scheduledAt",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "bookingId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "studentId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "teacherId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "subject": {
+            "bsonType": "string"
+          },
+          "scheduledAt": {
+            "bsonType": "date"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": [
+              "cancelled",
+              "completed",
+              "in_progress",
+              "scheduled"
+            ]
+          },
+          "startedAt": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "endedAt": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "notes": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "bsonType": "date"
+          },
+          "updatedAt": {
+            "bsonType": "date"
+          },
+          "__v": {
+            "bsonType": "int"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "connect-guru.payments": {
+      "ns": "connect-guru.payments",
+      "jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "studentId",
+          "teacherId",
+          "packageId",
+          "amount",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "studentId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "teacherId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "packageId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "amount": {
+            "bsonType": [
+              "double",
+              "int",
+              "long",
+              "decimal"
+            ],
+            "minimum": 0
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": [
+              "refunded",
+              "failed",
+              "completed",
+              "pending"
+            ]
+          },
+          "transactionId": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "bsonType": "date"
+          },
+          "updatedAt": {
+            "bsonType": "date"
+          },
+          "__v": {
+            "bsonType": "int"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "connect-guru.reviews": {
+      "ns": "connect-guru.reviews",
+      "jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "teacherId",
+          "studentId",
+          "rating",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "teacherId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "studentId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "rating": {
+            "bsonType": [
+              "double",
+              "int",
+              "long",
+              "decimal"
+            ],
+            "minimum": 1,
+            "maximum": 5
+          },
+          "comment": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "bsonType": "date"
+          },
+          "updatedAt": {
+            "bsonType": "date"
+          },
+          "__v": {
+            "bsonType": "int"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "connect-guru.kycs": {
+      "ns": "connect-guru.kycs",
+      "jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "userId",
+          "documentType",
+          "documentUrl",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "userId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "documentType": {
+            "bsonType": "string"
+          },
+          "documentUrl": {
+            "bsonType": "string"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": [
+              "rejected",
+              "approved",
+              "pending"
+            ]
+          },
+          "adminNote": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "bsonType": "date"
+          },
+          "updatedAt": {
+            "bsonType": "date"
+          },
+          "__v": {
+            "bsonType": "int"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "connect-guru.notifications": {
+      "ns": "connect-guru.notifications",
+      "jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "userId",
+          "type",
+          "title",
+          "message",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "userId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "type": {
+            "bsonType": "string",
+            "enum": [
+              "admin_announcement",
+              "kyc_approved",
+              "payment_completed",
+              "session_ended",
+              "session_started",
+              "package_purchased",
+              "booking_rejected",
+              "booking_accepted",
+              "booking_created",
+              "user_logged_in",
+              "user_registered"
+            ]
+          },
+          "title": {
+            "bsonType": "string"
+          },
+          "message": {
+            "bsonType": "string"
+          },
+          "isRead": {
+            "bsonType": "bool"
+          },
+          "link": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "metadata": {
+            "bsonType": "object"
+          },
+          "createdAt": {
+            "bsonType": "date"
+          },
+          "updatedAt": {
+            "bsonType": "date"
+          },
+          "__v": {
+            "bsonType": "int"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "connect-guru.conversations": {
+      "ns": "connect-guru.conversations",
+      "jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "participantOneId",
+          "participantTwoId",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "participantOneId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "participantTwoId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "lastMessage": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "bsonType": "date"
+          },
+          "updatedAt": {
+            "bsonType": "date"
+          },
+          "__v": {
+            "bsonType": "int"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "connect-guru.messages": {
+      "ns": "connect-guru.messages",
+      "jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "conversationId",
+          "senderId",
+          "content",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "conversationId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "senderId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "content": {
+            "bsonType": "string"
+          },
+          "isRead": {
+            "bsonType": "bool"
+          },
+          "createdAt": {
+            "bsonType": "date"
+          },
+          "updatedAt": {
+            "bsonType": "date"
+          },
+          "__v": {
+            "bsonType": "int"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "connect-guru.auditlogs": {
+      "ns": "connect-guru.auditlogs",
+      "jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "adminId",
+          "adminEmail",
+          "action",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "adminId": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "adminEmail": {
+            "bsonType": "string"
+          },
+          "action": {
+            "bsonType": "string",
+            "enum": [
+              "super_admin_login",
+              "platform_settings_updated",
+              "admin_deleted",
+              "admin_updated",
+              "admin_created",
+              "admin_logout",
+              "admin_login"
+            ]
+          },
+          "details": {
+            "bsonType": "object"
+          },
+          "ipAddress": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "userAgent": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "bsonType": "date"
+          },
+          "updatedAt": {
+            "bsonType": "date"
+          },
+          "__v": {
+            "bsonType": "int"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "connect-guru.backuprecords": {
+      "ns": "connect-guru.backuprecords",
+      "jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "backupId",
+          "filename",
+          "path",
+          "databaseName",
+          "createdBy",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "backupId": {
+            "bsonType": "string"
+          },
+          "filename": {
+            "bsonType": "string"
+          },
+          "path": {
+            "bsonType": "string"
+          },
+          "databaseName": {
+            "bsonType": "string"
+          },
+          "status": {
+            "bsonType": "string"
+          },
+          "sizeInBytes": {
+            "bsonType": [
+              "double",
+              "int",
+              "long",
+              "decimal"
+            ]
+          },
+          "createdBy": {
+            "bsonType": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "createdAt": {
+            "bsonType": "date"
+          },
+          "updatedAt": {
+            "bsonType": "date"
+          },
+          "__v": {
+            "bsonType": "int"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "connect-guru.systemsettings": {
+      "ns": "connect-guru.systemsettings",
+      "jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "singletonKey",
+          "platformName",
+          "supportEmail",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "singletonKey": {
+            "bsonType": "string",
+            "enum": [
+              "platform"
+            ]
+          },
+          "platformName": {
+            "bsonType": "string"
+          },
+          "supportEmail": {
+            "bsonType": "string"
+          },
+          "maintenanceMode": {
+            "bsonType": "bool"
+          },
+          "registrationEnabled": {
+            "bsonType": "bool"
+          },
+          "commissionPercentage": {
+            "bsonType": [
+              "double",
+              "int",
+              "long",
+              "decimal"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "defaultCurrency": {
+            "bsonType": "string"
+          },
+          "timezone": {
+            "bsonType": "string"
+          },
+          "smtpHost": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "smtpPort": {
+            "bsonType": [
+              "double",
+              "int",
+              "long",
+              "decimal",
+              "null"
+            ]
+          },
+          "smtpUser": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "smtpPassword": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "cloudinaryCloudName": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "cloudinaryApiKey": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "cloudinaryApiSecret": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "redisHost": {
+            "bsonType": "string"
+          },
+          "redisPort": {
+            "bsonType": [
+              "double",
+              "int",
+              "long",
+              "decimal"
+            ]
+          },
+          "redisPassword": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "jwtAccessTokenExpiry": {
+            "bsonType": "string"
+          },
+          "jwtRefreshTokenExpiry": {
+            "bsonType": "string"
+          },
+          "createdAt": {
+            "bsonType": "date"
+          },
+          "updatedAt": {
+            "bsonType": "date"
+          },
+          "__v": {
+            "bsonType": "int"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "relationships": [
+    {
+      "primaryKey": {
+        "collection": "connect-guru.users",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.teacherprofiles",
+        "field": "userId"
+      },
+      "cardinality": "one-to-one",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.users",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.studentprofiles",
+        "field": "userId"
+      },
+      "cardinality": "one-to-one",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.users",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.kycs",
+        "field": "userId"
+      },
+      "cardinality": "one-to-one",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.categories",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.subjectitems",
+        "field": "categoryId"
+      },
+      "cardinality": "one-to-many",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.users",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.packageitems",
+        "field": "teacherId"
+      },
+      "cardinality": "one-to-many",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.users",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.bookings",
+        "field": "studentId"
+      },
+      "cardinality": "one-to-many",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.users",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.bookings",
+        "field": "teacherId"
+      },
+      "cardinality": "one-to-many",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.bookings",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.sessions",
+        "field": "bookingId"
+      },
+      "cardinality": "one-to-zero-or-one",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.users",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.sessions",
+        "field": "studentId"
+      },
+      "cardinality": "one-to-many",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.users",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.sessions",
+        "field": "teacherId"
+      },
+      "cardinality": "one-to-many",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.users",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.payments",
+        "field": "studentId"
+      },
+      "cardinality": "one-to-many",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.users",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.payments",
+        "field": "teacherId"
+      },
+      "cardinality": "one-to-many",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.packageitems",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.payments",
+        "field": "packageId"
+      },
+      "cardinality": "one-to-many",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.users",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.reviews",
+        "field": "studentId"
+      },
+      "cardinality": "one-to-many",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.users",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.reviews",
+        "field": "teacherId"
+      },
+      "cardinality": "one-to-many",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.users",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.notifications",
+        "field": "userId"
+      },
+      "cardinality": "one-to-many",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.users",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.conversations",
+        "field": "participantOneId"
+      },
+      "cardinality": "one-to-many",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.users",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.conversations",
+        "field": "participantTwoId"
+      },
+      "cardinality": "one-to-many",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.conversations",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.messages",
+        "field": "conversationId"
+      },
+      "cardinality": "one-to-many",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.users",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.messages",
+        "field": "senderId"
+      },
+      "cardinality": "one-to-many",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.users",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.auditlogs",
+        "field": "adminId"
+      },
+      "cardinality": "one-to-many",
+      "enforcement": "logical"
+    },
+    {
+      "primaryKey": {
+        "collection": "connect-guru.users",
+        "field": "_id"
+      },
+      "foreignKey": {
+        "collection": "connect-guru.backuprecords",
+        "field": "createdBy"
+      },
+      "cardinality": "one-to-many",
+      "enforcement": "logical"
+    }
+  ]
+}

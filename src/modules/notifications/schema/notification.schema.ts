@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument } from 'mongoose';
+import { MONGO_ID_STRING_PATTERN } from '../../../common/constants/mongo-id-string-pattern';
 
 export type NotificationDocument = HydratedDocument<Notification>;
 
@@ -19,7 +20,7 @@ export enum NotificationType {
 
 @Schema({ timestamps: true })
 export class Notification {
-  @Prop({ required: true, index: true })
+  @Prop({ required: true, index: true, match: MONGO_ID_STRING_PATTERN })
   userId!: string;
 
   @Prop({ type: String, enum: NotificationType, required: true, index: true })
@@ -42,3 +43,4 @@ export class Notification {
 }
 
 export const NotificationSchema = SchemaFactory.createForClass(Notification);
+NotificationSchema.index({ userId: 1, isRead: 1, createdAt: -1 });
